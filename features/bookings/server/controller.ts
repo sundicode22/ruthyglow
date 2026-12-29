@@ -17,7 +17,7 @@ export const bookingsController = new Elysia()
   .post(
     "/bookings",
     async ({ body, user, request }) => {
-      rateLimit(`booking:${clientIp(request)}`, 10, 10 * 60_000);
+      await rateLimit(`booking:${clientIp(request)}`, 10, 10 * 60_000);
       const created = await BookingService.create(body, user?.id ?? null);
       await Notify.bookingPlaced(created.id);
       const paymentLink = created.amountDueNow
@@ -49,7 +49,7 @@ export const bookingsController = new Elysia()
   .post(
     "/bookings/view/:ref/pay",
     async ({ params, query, user, request }) => {
-      rateLimit(`pay:${clientIp(request)}`, 10, 10 * 60_000);
+      await rateLimit(`pay:${clientIp(request)}`, 10, 10 * 60_000);
       return PaymentService.start(bookingPayable(await BookingService.view(params.ref, query.t, user)));
     },
     { maybeUser: true, params: viewParams, query: viewQuery },

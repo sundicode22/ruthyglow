@@ -10,10 +10,10 @@ export const accountController = new Elysia()
   .get("/account/options", () => AccountService.options())
   .post(
     "/account/code",
-    ({ body, request }) => {
+    async ({ body, request }) => {
       const email = body.email.toLowerCase();
-      rateLimit(`code:${clientIp(request)}`, 10, 10 * 60_000);
-      rateLimit(`code:${email}`, 5, 10 * 60_000);
+      await rateLimit(`code:${clientIp(request)}`, 10, 10 * 60_000);
+      await rateLimit(`code:${email}`, 5, 10 * 60_000);
       return AccountService.sendCode(email);
     },
     { body: emailSchema },

@@ -11,8 +11,8 @@ export const messagesController = new Elysia()
   .use(guard)
   .post(
     "/newsletter",
-    ({ body, request }) => {
-      limitForm(request);
+    async ({ body, request }) => {
+      await limitForm(request);
       return MessageService.subscribe(body.email);
     },
     { body: subscribeBody },
@@ -20,7 +20,7 @@ export const messagesController = new Elysia()
   .post(
     "/messages",
     async ({ body, request }) => {
-      limitForm(request);
+      await limitForm(request);
       const saved = await MessageService.add(body);
       await Notify.contactMessage(body);
       return saved;

@@ -363,6 +363,19 @@ export const pageView = pgTable(
   (t) => [index("page_view_created_idx").on(t.createdAt), index("page_view_path_idx").on(t.path)],
 );
 
+/* ------------------------------- Rate limits ------------------------------ */
+
+/** Attempts per hashed visitor or email. See `server/lib/rate-limit.ts`. */
+export const rateLimit = pgTable(
+  "rate_limit",
+  {
+    key: text("key").primaryKey(),
+    count: integer("count").notNull(),
+    resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [index("rate_limit_reset_idx").on(t.resetAt)],
+);
+
 /* -------------------------------- Settings -------------------------------- */
 
 export type OpeningHours = { open: string; close: string } | null;

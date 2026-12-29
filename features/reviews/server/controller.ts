@@ -11,8 +11,8 @@ export const reviewsController = new Elysia()
   .use(guard)
   .post(
     "/reviews",
-    ({ body, request }) => {
-      limitForm(request);
+    async ({ body, request }) => {
+      await limitForm(request);
       return ReviewService.add(body);
     },
     { body: reviewBody },

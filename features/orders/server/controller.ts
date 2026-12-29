@@ -18,7 +18,7 @@ export const ordersController = new Elysia()
   .post(
     "/orders",
     async ({ body, user, request }) => {
-      rateLimit(`order:${clientIp(request)}`, 10, 10 * 60_000);
+      await rateLimit(`order:${clientIp(request)}`, 10, 10 * 60_000);
       const created = await OrderService.create(body, user?.id ?? null);
       expire("catalog"); // stock changed
       await Notify.orderPlaced(created.id);
@@ -47,7 +47,7 @@ export const ordersController = new Elysia()
   .post(
     "/orders/view/:ref/pay",
     async ({ params, query, user, request }) => {
-      rateLimit(`pay:${clientIp(request)}`, 10, 10 * 60_000);
+      await rateLimit(`pay:${clientIp(request)}`, 10, 10 * 60_000);
       return PaymentService.start(orderPayable(await OrderService.view(params.ref, query.t, user)));
     },
     { maybeUser: true, params: viewParams, query: viewQuery },

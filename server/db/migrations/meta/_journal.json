@@ -15,6 +15,13 @@
       "when": 1798510646596,
       "tag": "0001_content_and_booking_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798543057731,
+      "tag": "0002_rate_limit",
+      "breakpoints": true
     }
   ]
 }

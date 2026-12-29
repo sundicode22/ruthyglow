@@ -13,7 +13,7 @@ export const analyticsController = new Elysia()
     "/track",
     async ({ body, request, headers }) => {
       const ip = clientIp(request);
-      rateLimit(`track:${ip}`, 120, 60_000);
+      await rateLimit(`track:${ip}`, 120, 60_000);
       await AnalyticsService.track(body, headers["user-agent"] ?? "", ip, headers.host ?? "");
       return { ok: true };
     },

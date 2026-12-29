@@ -34,6 +34,12 @@ export const app = new Elysia({ prefix: "/api" })
     set.status = 500;
     return { message: "Something went wrong. Please try again." };
   })
+  .onRequest(({ request }) => {
+    // Browsers say where a request comes from. Another website may not change anything here with a visitor's session.
+    // Servers such as the payment webhook do not send this header.
+    const from = request.headers.get("sec-fetch-site");
+    if (request.method !== "GET" && (from === "cross-site" || from === "same-site")) throw new AppError("This request came from another website", 403);
+  })
   .use(accountController)
   .use(settingsController)
   .use(catalogController)

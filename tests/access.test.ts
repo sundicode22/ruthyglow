@@ -93,3 +93,20 @@ test("required choices must be sent, not guessed", async () => {
   assert.equal((await call("/orders", json({ ...body, paymentMethod: "whatsapp" }))).status, 422);
   assert.equal((await call("/orders", json({ ...body, deliveryMethod: "pickup" }))).status, 422);
 });
+
+test("another website cannot change anything with a visitor's session", async () => {
+  const cookie = cookieOf(await signUp(`f${process.pid}@example.com`));
+  const send = (site: string) => call("/account/password", json({ newPassword: "password456" }, { cookie, "sec-fetch-site": site }));
+  assert.equal((await send("cross-site")).status, 403);
+  assert.equal((await send("same-site")).status, 403);
+  assert.equal((await send("same-origin")).status, 400); // Reached the route: this account already has a password.
+});
+
+test("attempts are counted together, also when they arrive at the same time", async () => {
+  const headers = { "x-forwarded-for": "203.0.113.7" };
+  const answers = await Promise.all(Array.from({ length: 14 }, (_, i) => call("/newsletter", json({ email: `r${i}@example.com` }, headers))));
+  assert.equal(answers.filter((r) => r.status === 200).length, 10);
+  assert.equal(answers.filter((r) => r.status === 429).length, 4);
+  const other = await call("/newsletter", json({ email: "other@example.com" }, { "x-forwarded-for": "203.0.113.8" }));
+  assert.equal(other.status, 200);
+});

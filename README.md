@@ -83,6 +83,7 @@ use that instead of `next/image`. Removing a photo from a product does not delet
 
 ## Before going live
 
+- Run `npm run db:migrate` on the live database before each deploy that adds a migration; the build reads from it
 - Set `NEXT_PUBLIC_SITE_URL` and `BETTER_AUTH_URL` to the real domain before building
 - Set `RESEND_API_KEY` and `MAIL_FROM`, or no email is sent, including password reset
 - Set `CLOUDINARY_URL`, or keep `storage/uploads` on a disk that survives deploys: it holds photos added without Cloudinary

@@ -7,7 +7,7 @@ import { PaymentService } from "./service";
 export const paymentsController = new Elysia().post(
   "/payments/fapshi/webhook",
   async ({ body, headers, request }) => {
-    rateLimit(`webhook:${clientIp(request)}`, 120, 60_000);
+    await rateLimit(`webhook:${clientIp(request)}`, 120, 60_000);
     const secret = process.env.FAPSHI_WEBHOOK_SECRET;
     if (!secret || !safeEqual(headers["x-wh-secret"] ?? "", secret)) throw new AppError("Invalid secret", 401);
     await PaymentService.sync(body.transId);

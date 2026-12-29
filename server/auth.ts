@@ -4,6 +4,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP } from "better-auth/plugins";
 import { db, schema } from "@/server/db";
+import { countAttempt } from "@/server/lib/rate-limit";
 import { Notify } from "@/features/notifications/server/service";
 
 /** Google sign-in is offered once both keys are set. */
@@ -48,6 +49,10 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path === "/sign-up/email" && ctx.request) throw new APIError("FORBIDDEN", { message: "Create your account with your email or with Google" });
     }),
+  },
+  // Better Auth's own limits (3 sign-in tries in 10 seconds, for example), counted in the database.
+  rateLimit: {
+    customStorage: { consume: (key, rule) => countAttempt(`auth:${key}`, rule.max, rule.window * 1000) },
   },
   session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
   plugins: [
