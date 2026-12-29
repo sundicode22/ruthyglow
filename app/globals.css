@@ -103,6 +103,7 @@
 
 /* The Mira controls are compact for dashboards. Public pages use larger, touch-friendly ones. */
 .site [data-slot="input"],
+.site [data-slot="input-group"],
 .site [data-slot="select-trigger"],
 .site [data-slot="textarea"] {
   border-radius: 0.875rem;
@@ -111,8 +112,16 @@
   font-size: 1rem;
 }
 .site [data-slot="input"],
+.site [data-slot="input-group"],
 .site [data-slot="select-trigger"] {
   height: 2.75rem !important;
+}
+.site [data-slot="input-group"] {
+  padding-inline: 0;
+}
+.site [data-slot="input-group-control"] {
+  padding-inline: 0.875rem;
+  font-size: 1rem;
 }
 .site [data-slot="textarea"] {
   padding-block: 0.75rem;

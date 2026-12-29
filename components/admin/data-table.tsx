@@ -57,7 +57,7 @@ export function DataTable<T extends { id: string }>({ query, state, columns, tab
           </Tabs>
         )}
         <div className="flex flex-wrap items-center gap-2 sm:ml-auto">{filters}
-        <InputGroup className="h-8 w-full sm:w-64">
+        <InputGroup className="w-full sm:w-64">
           <InputGroupAddon><Icon icon={Search01Icon} /></InputGroupAddon>
           <InputGroupInput type="search" aria-label="Search" placeholder="Search" value={state.search} onChange={(e) => state.setSearch(e.target.value)} />
         </InputGroup>

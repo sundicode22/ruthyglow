@@ -40,16 +40,16 @@ function SettingsForm({ initial }: { initial: StoreSettings }) {
           </div></Panel>
           <Panel title="Opening hours"><ul className="space-y-2 text-sm">
             {[1, 2, 3, 4, 5, 6, 0].map((i) => (
-              <li key={i} className="flex min-h-8 items-start gap-3">
+              <li key={i} className="flex min-h-10 items-start gap-3">
                 <Controller control={control} name={`hours.${i}`} render={({ field }) => (
-                  <Switch aria-label={`Open on ${WEEKDAYS[i]}`} className="mt-1.5" checked={field.value !== null} onCheckedChange={(open) => field.onChange(open ? { open: "09:00", close: "18:00" } : null)} />
+                  <Switch aria-label={`Open on ${WEEKDAYS[i]}`} className="mt-2.5" checked={field.value !== null} onCheckedChange={(open) => field.onChange(open ? { open: "09:00", close: "18:00" } : null)} />
                 )} />
-                <span className="w-24 leading-8">{WEEKDAYS[i]}</span>
+                <span className="w-24 leading-10">{WEEKDAYS[i]}</span>
                 {hours[i] ? <>
                   <TimeField control={control} name={`hours.${i}.open`} label={`${WEEKDAYS[i]} opens`} className={hourField} />
-                  <span className="leading-8">to</span>
+                  <span className="leading-10">to</span>
                   <TimeField control={control} name={`hours.${i}.close`} label={`${WEEKDAYS[i]} closes`} className={hourField} />
-                </> : <span className="leading-8 text-muted-foreground">Closed</span>}
+                </> : <span className="leading-10 text-muted-foreground">Closed</span>}
               </li>
             ))}
           </ul></Panel>

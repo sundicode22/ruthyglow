@@ -18,7 +18,7 @@ const toDay = (date: Date | undefined) => (date ? format(date, "yyyy-MM-dd") : "
 const show = (day: string) => formatDate(`${day}T12:00:00Z`);
 
 type Trigger = Omit<React.ComponentProps<typeof Button>, "value" | "onChange">;
-const trigger = "h-8 justify-start gap-2 bg-input/20 px-2 text-sm font-normal data-[empty=true]:text-muted-foreground aria-invalid:border-destructive";
+const trigger = "h-10 justify-start gap-2 bg-input/20 px-3 text-sm font-normal data-[empty=true]:text-muted-foreground aria-invalid:border-destructive";
 
 /** shadcn date picker: a button that opens a calendar. */
 export function DateInput({ value, onChange, disabledDays, className, ...props }: Trigger & { value: string | null | undefined; onChange: (day: string) => void; disabledDays?: Matcher | Matcher[] }) {
@@ -48,7 +48,7 @@ export function DateRangeInput({ from, to, onChange, label }: { from?: string; t
           <Calendar mode="range" autoFocus selected={{ from: toDate(from), to: toDate(to) }} defaultMonth={toDate(from)} onSelect={(range) => onChange({ from: toDay(range?.from) || undefined, to: toDay(range?.to ?? range?.from) || undefined })} />
         </PopoverContent>
       </Popover>
-      {chosen && <Button type="button" variant="outline" size="icon-lg" aria-label="Any day" className="rounded-l-none border-l-0" onClick={() => onChange({ from: undefined, to: undefined })}><Icon icon={Cancel01Icon} /></Button>}
+      {chosen && <Button type="button" variant="outline" size="icon-lg" aria-label="Any day" className="size-10 rounded-l-none border-l-0" onClick={() => onChange({ from: undefined, to: undefined })}><Icon icon={Cancel01Icon} /></Button>}
     </span>
   );
 }

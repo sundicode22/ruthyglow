@@ -106,9 +106,9 @@ function ProductSheet({ id, draft, onClose }: { id: string | null; draft: Produc
         <FieldLegend className="mb-1 text-sm font-normal">{isPreorder ? "Places per size" : "Stock per size"}</FieldLegend>
         {sizes.fields.map((v, i) => (
           <div key={v.id} className="flex items-start gap-3 text-sm">
-            <span className="w-16 leading-8">{v.size}</span>
+            <span className="w-16 leading-10">{v.size}</span>
             <NumberField control={control} name={`variants.${i}.stock`} label={`Stock for ${v.size}`} className="w-28 *:data-[slot=field-label]:sr-only" />
-            <Button type="button" variant="ghost" size="lg" disabled={sizes.fields.length === 1} onClick={() => sizes.remove(i)}>Remove</Button>
+            <Button type="button" variant="ghost" size="lg" className="h-10" disabled={sizes.fields.length === 1} onClick={() => sizes.remove(i)}>Remove</Button>
           </div>
         ))}
         <div className="flex flex-wrap gap-2">{unusedSizes.map((s) => <Button key={s} type="button" variant="outline" size="lg" onClick={() => sizes.append({ size: s, stock: 0 })}>Add {s}</Button>)}</div>

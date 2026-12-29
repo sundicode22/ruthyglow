@@ -18,8 +18,8 @@ export function Choice({ value, onChange, options, label, disabled, className, .
   const items = options.map((o) => ({ ...o, value: o.value || NONE }));
   return (
     <Select items={items} value={value || NONE} onValueChange={(next) => onChange(!next || next === NONE ? "" : String(next))} disabled={disabled}>
-      <SelectTrigger aria-label={label} className={cn("h-8! min-w-32 text-sm", className)} {...props}><SelectValue /></SelectTrigger>
-      <SelectContent>{items.map((o) => <SelectItem key={o.value} value={o.value} className="text-sm">{o.label}</SelectItem>)}</SelectContent>
+      <SelectTrigger aria-label={label} className={cn("min-w-32", className)} {...props}><SelectValue /></SelectTrigger>
+      <SelectContent>{items.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
     </Select>
   );
 }

@@ -30,7 +30,7 @@ export function Gallery() {
       <div className="flex flex-wrap items-center gap-2">
         <Tabs value={table.tab} onValueChange={(v) => table.setTab(String(v))}><TabsList><TabsTrigger value="all">All</TabsTrigger><TabsTrigger value="visible">On site</TabsTrigger><TabsTrigger value="hidden">Hidden</TabsTrigger></TabsList></Tabs>
         <Choice label="Group" className="sm:ml-auto" value={table.filters.tag} onChange={(tag) => table.setFilters({ tag })} options={[{ value: "", label: "Any group" }, ...tags.map((t) => ({ value: t, label: t }))]} />
-        <Input type="search" aria-label="Search" placeholder="Search" className="h-8 w-full sm:w-64" value={table.search} onChange={(e) => table.setSearch(e.target.value)} />
+        <Input type="search" aria-label="Search" placeholder="Search" className="w-full sm:w-64" value={table.search} onChange={(e) => table.setSearch(e.target.value)} />
       </div>
       {query.isPending ? <Skeleton className="h-96 rounded-2xl" />
         : query.error ? <Button size="lg" className="self-start" onClick={() => query.refetch()}>Could not load photos. Try again</Button>

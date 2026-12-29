@@ -1,12 +1,15 @@
 "use client";
 
-import { useId } from "react";
+import { ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons";
+import { useId, useState } from "react";
 import { type Control, Controller, type ControllerRenderProps, type FieldPath, type FieldValues } from "react-hook-form";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { DateInput, TimeInput } from "./date-input";
+import { Icon } from "./icon";
 
 /** shadcn fields connected to React Hook Form: label, hint, and the message of the Zod rule that failed. */
 export type FormFieldProps<In extends FieldValues, Out> = {
@@ -39,11 +42,29 @@ export function FormField<In extends FieldValues, Out, Name extends FieldPath<In
 }
 
 type InputProps = Omit<React.ComponentProps<typeof Input>, "name" | "id" | "value" | "defaultValue" | "onChange" | "form">;
+/** A password box with a button to show or hide what was typed. */
+function PasswordInput({ type: _, ...props }: React.ComponentProps<typeof InputGroupInput>) {
+  const [shown, setShown] = useState(false);
+  return (
+    <InputGroup>
+      <InputGroupInput {...props} type={shown ? "text" : "password"} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton size="icon-sm" aria-label="Show password" aria-pressed={shown} onClick={() => setShown(!shown)}>
+          <Icon icon={shown ? ViewOffSlashIcon : ViewIcon} className="size-4.5" />
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+
 /** `onEdit` also tells what the text was before, for fields that follow another one. */
 export function InputField<In extends FieldValues, Out>({ control, name, label, hint, id, className, onEdit, ...props }: FormFieldProps<In, Out> & InputProps & { onEdit?: (value: string, before: string) => void }) {
   return (
     <FormField control={control} name={name} label={label} hint={hint} id={id} className={className}>
-      {(field) => <Input className="h-8" {...props} {...field} value={field.value ?? ""} onChange={(e) => { onEdit?.(e.target.value, field.value ?? ""); field.onChange(e.target.value); }} />}
+      {(field) => {
+        const Box = props.type === "password" ? PasswordInput : Input;
+        return <Box {...props} {...field} value={field.value ?? ""} onChange={(e) => { onEdit?.(e.target.value, field.value ?? ""); field.onChange(e.target.value); }} />;
+      }}
     </FormField>
   );
 }
@@ -52,7 +73,7 @@ export function InputField<In extends FieldValues, Out>({ control, name, label, 
 export function NumberField<In extends FieldValues, Out>({ control, name, label, hint, id, className, optional, ...props }: FormFieldProps<In, Out> & InputProps & { optional?: boolean }) {
   return (
     <FormField control={control} name={name} label={label} hint={hint} id={id} className={className}>
-      {(field) => <Input className="h-8" type="number" inputMode="numeric" step={1} {...props} {...field} value={Number.isFinite(field.value) ? field.value : ""} onChange={(e) => field.onChange(e.target.value === "" && optional ? null : e.target.valueAsNumber)} />}
+      {(field) => <Input type="number" inputMode="numeric" step={1} {...props} {...field} value={Number.isFinite(field.value) ? field.value : ""} onChange={(e) => field.onChange(e.target.value === "" && optional ? null : e.target.valueAsNumber)} />}
     </FormField>
   );
 }
