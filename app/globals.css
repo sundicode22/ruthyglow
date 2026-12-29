@@ -1,26 +1,226 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-heros), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-soft: var(--soft);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-deep);
+  --font-heading: var(--font-heros), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0 0);
+  --primary: oklch(0.925 0.032 262);
+  --primary-foreground: oklch(0.17 0 0);
+  --secondary: oklch(0.965 0.004 264);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.965 0.004 264);
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.955 0.018 262);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.004 264);
+  --input: oklch(0.88 0.006 264);
+  --ring: oklch(0.62 0.11 262);
+  --chart-1: #3f74cf;
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.75rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.925 0.032 262);
+  --sidebar-primary-foreground: oklch(0.17 0 0);
+  --sidebar-accent: oklch(0.925 0.032 262);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.62 0.11 262);
+  /* Extra brand tones from the design */
+  --soft: oklch(0.62 0 0);
+  --panel: oklch(0.905 0.032 262);
+  --panel-deep: oklch(0.84 0.052 264);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The Mira controls are compact for dashboards. Public pages use larger, touch-friendly ones. */
+.site [data-slot="input"],
+.site [data-slot="select-trigger"],
+.site [data-slot="textarea"] {
+  border-radius: 0.875rem;
+  background: var(--card);
+  padding-inline: 0.875rem;
+  font-size: 1rem;
+}
+.site [data-slot="input"],
+.site [data-slot="select-trigger"] {
+  height: 2.75rem !important;
+}
+.site [data-slot="textarea"] {
+  padding-block: 0.75rem;
+}
+.site [data-slot="field-label"],
+.site [data-slot="field-error"],
+.site [data-slot="field-description"] {
+  font-size: 0.875rem;
+}
+
+/* Motion. Short, so pages never wait for it. Browsers without support simply show the content. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 10px);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 16px 0;
+  }
+}
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Between pages: the old page goes at once and the new one fades in. Clicks keep working meanwhile. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.page) {
+  animation: none;
+}
+/* Everything outside the page, such as the bar on top, stays still. */
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  display: none;
+}
+::view-transition-new(.page) {
+  animation: rise 220ms ease-out both;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* A product or service photo grows into its page. */
+::view-transition-group(.photo) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(.photo),
+::view-transition-new(.photo) {
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.35rem;
+}
+::view-transition-old(.photo) {
+  animation: vanish 200ms ease-out both;
+}
+::view-transition-new(.photo) {
+  animation: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Booking and checkout steps */
+  .step {
+    animation: step-in 240ms ease-out;
+  }
+  /* Between sections: each part rises in as it is scrolled into view. */
+  @supports (animation-timeline: view()) {
+    .reveal > * {
+      --rise: 36px;
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 240px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
 }
